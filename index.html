@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: El Auge de la IA Multimodal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flow-arrow::after {
+            content: '→';
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #FFD166;
+            transform: translateY(50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <main class="container mx-auto px-4 py-8 md:py-16">
+
+        <header class="text-center mb-16">
+            <span class="text-lg font-semibold text-[#118AB2]">UNA NUEVA FRONTERA TECNOLÓGICA</span>
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mt-2">IA Multimodal: Ver, Escuchar y Crear</h1>
+            <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-600">
+                Una nueva era donde la inteligencia artificial procesa información como los humanos: combinando múltiples sentidos para una comprensión completa del mundo.
+            </p>
+        </header>
+
+        <section id="definition" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">¿Qué es Exactamente la IA Multimodal?</h2>
+                <p class="mt-4 text-lg text-gray-600">
+                    Es un tipo de IA que procesa, integra y razona a partir de múltiples fuentes de datos simultáneamente. En lugar de estar limitada a una sola modalidad, combina diferentes tipos de información para formar una comprensión más rica y contextual.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4">✍️</div>
+                    <h3 class="text-xl font-semibold text-[#00C1D4]">Texto</h3>
+                    <p class="text-gray-600 mt-2">Analiza y genera lenguaje escrito, desde artículos hasta código.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4">🖼️</div>
+                    <h3 class="text-xl font-semibold text-[#FF6B6B]">Imágenes</h3>
+                    <p class="text-gray-600 mt-2">Interpreta y crea contenido visual, reconociendo objetos y escenas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4">🔊</div>
+                    <h3 class="text-xl font-semibold text-[#FFD166]">Audio</h3>
+                    <p class="text-gray-600 mt-2">Procesa sonidos, desde la voz humana hasta la música y el ambiente.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4">🎥</div>
+                    <h3 class="text-xl font-semibold text-[#06D6A0]">Video</h3>
+                    <p class="text-gray-600 mt-2">Comprende la interacción de imágenes y sonido a lo largo del tiempo.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="comparison" class="mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-xl shadow-xl">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Unimodal vs. Multimodal: Un Salto Cuántico</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Para entender la revolución multimodal, es clave compararla con su predecesora. Mientras que la IA unimodal se especializa en una tarea, la multimodal integra diversas habilidades para lograr una inteligencia más general y flexible, similar a la humana. Este gráfico compara sus capacidades relativas en diferentes dominios.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 rounded-full bg-[#FF6B6B] mr-3"></div>
+                            <span class="font-semibold">IA Unimodal (El Pasado)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 rounded-full bg-[#118AB2] mr-3"></div>
+                            <span class="font-semibold">IA Multimodal (Ahora)</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Beneficios Clave de la IA Multimodal</h2>
+                <p class="mt-4 text-lg text-gray-600">
+                    La capacidad de procesar múltiples tipos de datos desbloquea ventajas significativas, especialmente en el aprendizaje y la interacción humano-máquina. El sistema logra una visión holística que se traduce en mayor precisión, naturalidad y resiliencia.
+                </p>
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-[#118AB2] mb-2">🧠 Comprensión más Profunda</h3>
+                    <p class="text-gray-600">Al combinar información de varias fuentes (texto e imágenes, por ejemplo), la IA reduce ambigüedades y logra resultados más acertados y contextualizados.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-[#06D6A0] mb-2">🤝 Interacciones más Naturales</h3>
+                    <p class="text-gray-600">Un asistente virtual puede entender no solo un comando de voz, sino también señales visuales captadas por una cámara, haciendo la comunicación mucho más fluida.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-[#FFD166] mb-2">📚 Aprendizaje Enriquecido</h3>
+                    <p class="text-gray-600">Un párrafo confuso puede ser transformado en un mapa conceptual o un audio explicativo, reduciendo la carga cognitiva y acelerando la comprensión.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold text-[#FF6B6B] mb-2">💪 Mayor Resistencia a Fallos</h3>
+                    <p class="text-gray-600">Si un audio es de mala calidad, el sistema puede apoyarse en una transcripción de texto o un video para mantener su rendimiento y precisión.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="mb-20 py-12 bg-white rounded-xl shadow-xl">
+             <div class="text-center max-w-3xl mx-auto mb-12 px-4">
+                <h2 class="text-3xl font-bold text-gray-900">¿Cómo Funciona? Una Mirada a su Interior</h2>
+                <p class="mt-4 text-lg text-gray-600">
+                    El mayor desafío técnico es lograr que datos tan distintos "hablen" el mismo idioma. El proceso se puede simplificar en tres pasos clave que convierten información diversa en conocimiento unificado.
+                </p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-4 px-4">
+                <div class="text-center flex-1 max-w-xs">
+                    <div class="bg-[#00C1D4] text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">1</div>
+                    <h3 class="text-xl font-semibold my-4">Representación</h3>
+                    <p class="text-gray-600">Cada tipo de dato (píxeles, palabras, ondas de sonido) se traduce a un lenguaje matemático común: los vectores numéricos.</p>
+                </div>
+                <div class="hidden md:block flow-arrow h-20"></div>
+                <div class="text-center flex-1 max-w-xs">
+                    <div class="bg-[#FF6B6B] text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">2</div>
+                    <h3 class="text-xl font-semibold my-4">Alineación</h3>
+                    <p class="text-gray-600">El modelo aprende a identificar las conexiones entre los datos, entendiendo que la palabra "gato" corresponde a la imagen de un gato.</p>
+                </div>
+                <div class="hidden md:block flow-arrow h-20"></div>
+                <div class="text-center flex-1 max-w-xs">
+                    <div class="bg-[#FFD166] text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">3</div>
+                    <h3 class="text-xl font-semibold my-4">Fusión de Datos</h3>
+                    <p class="text-gray-600">Se integra la información de las diferentes modalidades para razonar y generar una respuesta coherente y unificada.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="future" class="mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container">
+                        <canvas id="futureChart"></canvas>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 bg-white p-8 rounded-xl shadow-xl">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">El Futuro es Multimodal</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        La IA multimodal está definiendo el futuro, con una clara tendencia hacia modelos unificados que gestionan todos los tipos de datos en una única arquitectura. Su mayor impacto será potenciar el aprendizaje adaptativo a una escala nunca antes vista, creando rutas de aprendizaje personalizadas que se ajustan no solo al ritmo, sino al estilo preferido de cada estudiante.
+                    </p>
+                    <div class="border-t border-gray-200 pt-4">
+                         <h4 class="font-semibold text-lg text-[#118AB2]">Tendencias Clave:</h4>
+                         <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                            <li>Modelos Unificados (GPT-4o, Gemini)</li>
+                            <li>Aprendizaje verdaderamente adaptativo</li>
+                            <li>Creación de contenido hiper-personalizado</li>
+                         </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center border-t pt-8 mt-12">
+            <p class="text-gray-600">Una nueva era en la que la IA se convierte en una aliada para aprender, crear y resolver problemas complejos.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            new Chart(comparisonCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Comprensión Contextual', 'Flexibilidad', 'Interacción Natural', 'Capacidad Creativa', 'Resiliencia'],
+                    datasets: [{
+                        label: 'IA Unimodal',
+                        data: [4, 3, 2, 3, 5],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#FF6B6B',
+                        pointBackgroundColor: '#FF6B6B',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#FF6B6B'
+                    }, {
+                        label: 'IA Multimodal',
+                        data: [9, 8, 9, 8, 7],
+                        backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                        borderColor: '#118AB2',
+                        pointBackgroundColor: '#118AB2',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#118AB2'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                },
+                                color: '#333'
+                            },
+                            ticks: {
+                                backdropColor: 'rgba(255, 255, 255, 0.75)',
+                                color: '#666'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    },
+                    ...tooltipTitleCallback
+                }
+            });
+
+            const futureCtx = document.getElementById('futureChart').getContext('2d');
+            new Chart(futureCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Aprendizaje Adaptativo', 'Modelos Unificados', 'Interacción Humana Mejorada', 'Automatización Creativa'],
+                    datasets: [{
+                        data: [40, 30, 20, 10],
+                        backgroundColor: [
+                            '#06D6A0',
+                            '#118AB2',
+                            '#FFD166',
+                            '#FF6B6B'
+                        ],
+                        borderColor: '#ffffff',
+                        borderWidth: 4,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        ...tooltipTitleCallback.plugins
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
